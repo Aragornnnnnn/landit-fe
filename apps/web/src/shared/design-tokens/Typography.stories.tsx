@@ -9,7 +9,12 @@ import { readThemeTokens } from './theme-tokens';
 // 앱 코드(스토리·테스트 제외)를 글자로 읽어 클래스 쓰임을 센다 — 스토리북에서만 읽고 앱 번들에는 들어가지 않는다
 const APP_SOURCES = Object.values(
   import.meta.glob<string>(
-    ['../../**/*.tsx', '!../../**/*.stories.tsx', '!../../**/*.test.tsx'],
+    [
+      '../../**/*.{ts,tsx}',
+      '!../../**/*.stories.{ts,tsx}',
+      '!../../**/*.test.{ts,tsx}',
+      '!../../**/*.d.ts',
+    ],
     { query: '?raw', import: 'default', eager: true },
   ),
 );
