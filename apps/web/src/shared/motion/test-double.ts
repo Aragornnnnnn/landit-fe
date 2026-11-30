@@ -14,6 +14,12 @@ const MOTION_PROPS = new Set([
   'layout',
   'layoutDependency',
   'variants',
+  'drag',
+  'dragListener',
+  'dragControls',
+  'dragConstraints',
+  'dragElastic',
+  'onDragEnd',
 ]);
 
 // 태그별로 한 번만 만들어 재사용한다 — 접근할 때마다 새로 만들면 렌더마다 컴포넌트 타입이 바뀌어
@@ -55,6 +61,9 @@ export const motion = new Proxy({} as Record<string, React.ComponentType>, {
 
 export const AnimatePresence = ({ children }: { children: React.ReactNode }) =>
   createElement(Fragment, null, children);
+
+// 끌기는 테스트에서 일어나지 않는다 — 시작 요청을 받아 두기만 한다
+export const useDragControls = () => ({ start: () => {} });
 
 // 연출을 끈 사람 기준으로 돌린다 — 테스트에서 확인할 것은 배치와 동작이지 움직임이 아니다
 export const useReducedMotion = () => true;

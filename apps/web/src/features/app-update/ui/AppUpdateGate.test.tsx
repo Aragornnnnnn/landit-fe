@@ -40,6 +40,7 @@ vi.mock('motion/react', async () => {
     motion,
     AnimatePresence: ({ children }: { children: React.ReactNode }) =>
       createElement(Fragment, null, children),
+    useDragControls: () => ({ start: () => {} }),
   };
 });
 
