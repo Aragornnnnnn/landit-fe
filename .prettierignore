@@ -5,6 +5,7 @@ pnpm-lock.yaml
 .next/
 .expo/
 .turbo/
+storybook-static/
 
 # 툴이 자동 생성하는 파일 — 재생성 시 diff가 생기지 않도록 원본 그대로 유지
 next-env.d.ts
