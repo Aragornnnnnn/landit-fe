@@ -5,7 +5,7 @@ import { fn } from 'storybook/test';
 import { Button } from './Button';
 
 const meta = {
-  title: 'Actions/Button',
+  title: 'Components/Actions/Button',
   component: Button,
   parameters: {
     docs: {

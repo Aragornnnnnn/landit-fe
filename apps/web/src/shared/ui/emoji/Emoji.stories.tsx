@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Emoji } from './Emoji';
 
 const meta = {
-  title: 'Media/Emoji',
+  title: 'Components/Media/Emoji',
   component: Emoji,
   parameters: {
     docs: {

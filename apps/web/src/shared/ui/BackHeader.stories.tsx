@@ -7,7 +7,7 @@ import { HeaderAction } from './HeaderAction';
 import { MoreHorizontalIcon } from './Icons';
 
 const meta = {
-  title: 'Navigation/BackHeader',
+  title: 'Components/Navigation/BackHeader',
   component: BackHeader,
   parameters: {
     docs: {

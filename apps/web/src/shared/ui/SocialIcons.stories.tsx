@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { AppleIcon, GoogleIcon, KakaoIcon } from './SocialIcons';
 
 const meta = {
-  title: 'Media/SocialIcons',
+  title: 'Components/Media/SocialIcons',
   component: KakaoIcon,
   parameters: {
     docs: {

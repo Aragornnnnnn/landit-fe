@@ -6,7 +6,7 @@ import { StepDots } from './StepDots';
 const STEPS = ['one', 'two', 'three', 'four'];
 
 const meta = {
-  title: 'Progress/StepDots',
+  title: 'Components/Progress/StepDots',
   component: StepDots,
   parameters: {
     docs: {

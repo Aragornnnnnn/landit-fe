@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { GradientSparkle } from './GradientSparkle';
 
 const meta = {
-  title: 'Media/GradientSparkle',
+  title: 'Components/Media/GradientSparkle',
   component: GradientSparkle,
   parameters: {
     docs: {

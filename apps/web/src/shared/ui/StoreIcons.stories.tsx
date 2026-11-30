@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { AppStoreIcon, GooglePlayIcon } from './StoreIcons';
 
 const meta = {
-  title: 'Media/StoreIcons',
+  title: 'Components/Media/StoreIcons',
   component: AppStoreIcon,
   parameters: {
     docs: {

@@ -8,7 +8,7 @@ import { ConfirmSheet } from './ConfirmSheet';
 import { Emoji } from './emoji';
 
 const meta = {
-  title: 'Overlays/ConfirmSheet',
+  title: 'Components/Overlays/ConfirmSheet',
   component: ConfirmSheet,
   parameters: {
     docs: {

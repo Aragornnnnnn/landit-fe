@@ -8,7 +8,7 @@ import { StepHeader } from './StepHeader';
 const STEPS = ['sound', 'mic', 'notification', 'widget'] as const;
 
 const meta = {
-  title: 'Navigation/StepHeader',
+  title: 'Components/Navigation/StepHeader',
   component: StepHeader,
   parameters: {
     docs: {
