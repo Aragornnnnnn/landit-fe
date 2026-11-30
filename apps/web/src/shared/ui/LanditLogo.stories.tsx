@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { LanditLogo } from './LanditLogo';
 
 const meta = {
-  title: 'Media/LanditLogo',
+  title: 'Components/Media/LanditLogo',
   component: LanditLogo,
   parameters: {
     docs: {

@@ -7,7 +7,7 @@ import { showToast, Toaster, type ToastTone } from './toast';
 const TONES: ToastTone[] = ['default', 'success', 'warning', 'error'];
 
 const meta = {
-  title: 'Feedback/Toast',
+  title: 'Components/Feedback/Toast',
   component: Toaster,
   parameters: {
     docs: {

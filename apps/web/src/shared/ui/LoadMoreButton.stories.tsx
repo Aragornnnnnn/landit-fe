@@ -5,7 +5,7 @@ import { fn } from 'storybook/test';
 import { LoadMoreButton } from './LoadMoreButton';
 
 const meta = {
-  title: 'Actions/LoadMoreButton',
+  title: 'Components/Actions/LoadMoreButton',
   component: LoadMoreButton,
   parameters: {
     docs: {

@@ -35,13 +35,18 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
-          'Actions',
-          'Overlays',
-          'Feedback',
-          'Navigation',
-          'Progress',
-          'Media',
-          'Layout',
+          'Foundations',
+          ['Colors', 'Typography', 'Radius'],
+          'Components',
+          [
+            'Actions',
+            'Overlays',
+            'Feedback',
+            'Navigation',
+            'Progress',
+            'Media',
+            'Layout',
+          ],
         ],
       },
     },

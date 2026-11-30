@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { PhoneFrame } from './PhoneFrame';
 
 const meta = {
-  title: 'Layout/PhoneFrame',
+  title: 'Components/Layout/PhoneFrame',
   component: PhoneFrame,
   parameters: {
     docs: {

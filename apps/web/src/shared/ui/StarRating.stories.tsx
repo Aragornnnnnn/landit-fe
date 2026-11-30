@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { StarRating } from './StarRating';
 
 const meta = {
-  title: 'Progress/StarRating',
+  title: 'Components/Progress/StarRating',
   component: StarRating,
   parameters: {
     docs: {

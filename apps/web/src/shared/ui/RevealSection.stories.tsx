@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { RevealSection } from './RevealSection';
 
 const meta = {
-  title: 'Layout/RevealSection',
+  title: 'Components/Layout/RevealSection',
   component: RevealSection,
   parameters: {
     docs: {

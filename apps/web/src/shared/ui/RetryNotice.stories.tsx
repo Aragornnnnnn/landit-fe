@@ -5,7 +5,7 @@ import { fn } from 'storybook/test';
 import { RetryNotice } from './RetryNotice';
 
 const meta = {
-  title: 'Feedback/RetryNotice',
+  title: 'Components/Feedback/RetryNotice',
   component: RetryNotice,
   parameters: {
     docs: {
