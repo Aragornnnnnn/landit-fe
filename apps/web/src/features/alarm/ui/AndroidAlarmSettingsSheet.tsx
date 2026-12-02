@@ -41,55 +41,59 @@ export const AndroidAlarmSettingsSheet = ({
 
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <BottomSheet.Title className="text-22 font-bold text-foreground">
-        {t('title')}
-      </BottomSheet.Title>
-
-      <ol className="mt-5 space-y-3">
-        {STEPS.map((step, index) => {
-          const on = status?.[step.target] === true;
-          const active = step === current;
-          return (
-            <li
-              key={step.target}
-              className={`flex items-center gap-3 ${active ? '' : 'opacity-40'}`}
-            >
-              <span
-                className={`flex size-6 shrink-0 items-center justify-center rounded-full text-13 font-bold ${
-                  active
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground'
-                }`}
-              >
-                {index + 1}
-              </span>
-              <span className="flex-1 text-16 font-bold text-foreground">
-                {t(step.title)}
-              </span>
-              <span
-                aria-label={on ? t('onLabel') : t('offLabel')}
-                className={`relative h-[26px] w-[44px] shrink-0 rounded-full ${on ? 'bg-primary' : 'bg-[#D1D1D6]'}`}
+      <BottomSheet.Header>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+      </BottomSheet.Header>
+      <BottomSheet.Body>
+        <ol className="space-y-3">
+          {STEPS.map((step, index) => {
+            const on = status?.[step.target] === true;
+            const active = step === current;
+            return (
+              <li
+                key={step.target}
+                className={`flex items-center gap-3 ${active ? '' : 'opacity-40'}`}
               >
                 <span
-                  className="absolute top-[3px] size-5 rounded-full bg-white shadow"
-                  style={{ left: on ? 21 : 3 }}
-                />
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-
-      <Button
-        className="mt-6"
-        onClick={() => {
-          if (!current) return onClose();
-          track(EVENTS.ALARM_SETTINGS_OPENED, { target: current.tracked });
-          postToNative({ type: 'OPEN_ALARM_SETTINGS', target: current.target });
-        }}
-      >
-        {current ? t(current.action) : t('doneButton')}
-      </Button>
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full text-13 font-bold ${
+                    active
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted text-muted-foreground'
+                  }`}
+                >
+                  {index + 1}
+                </span>
+                <span className="flex-1 text-16 font-bold text-foreground">
+                  {t(step.title)}
+                </span>
+                <span
+                  aria-label={on ? t('onLabel') : t('offLabel')}
+                  className={`relative h-[26px] w-[44px] shrink-0 rounded-full ${on ? 'bg-primary' : 'bg-[#D1D1D6]'}`}
+                >
+                  <span
+                    className="absolute top-[3px] size-5 rounded-full bg-white shadow"
+                    style={{ left: on ? 21 : 3 }}
+                  />
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </BottomSheet.Body>
+      <BottomSheet.Footer>
+        <Button
+          onClick={() => {
+            if (!current) return onClose();
+            track(EVENTS.ALARM_SETTINGS_OPENED, { target: current.tracked });
+            postToNative({
+              type: 'OPEN_ALARM_SETTINGS',
+              target: current.target,
+            });
+          }}
+        >
+          {current ? t(current.action) : t('doneButton')}
+        </Button>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

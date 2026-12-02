@@ -37,29 +37,33 @@ export const IosAlarmSettingsSheet = ({
 
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <BottomSheet.Title className="text-20 font-bold text-foreground">
-        {t('title')}
-      </BottomSheet.Title>
+      <BottomSheet.Header>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+      </BottomSheet.Header>
+      <BottomSheet.Body>
+        <ol className="space-y-2.5">
+          <Step number={1}>{t('openStepLabel')}</Step>
+          <Step number={2}>
+            {t('toggleStepLabel', { setting: settingName })}
+          </Step>
+        </ol>
 
-      <ol className="mt-4 space-y-2.5">
-        <Step number={1}>{t('openStepLabel')}</Step>
-        <Step number={2}>{t('toggleStepLabel', { setting: settingName })}</Step>
-      </ol>
-
-      {/* 설정 앱에서 보게 될 모습 */}
-      <div aria-hidden className="mt-4 rounded-2xl bg-[#F2F2F7] px-4 py-3">
-        <p className="text-13 text-muted-foreground">{t('appLabel')}</p>
-        <div className="mt-2 flex items-center rounded-[10px] bg-white px-3.5 py-2.5">
-          <span className="flex-1 text-16 text-foreground">{settingName}</span>
-          <span className="relative h-[31px] w-[51px] rounded-full bg-[#34C759]">
-            <span className="absolute top-[2px] right-[2px] size-[27px] rounded-full bg-white shadow" />
-          </span>
+        {/* 설정 앱에서 보게 될 모습 */}
+        <div aria-hidden className="mt-4 rounded-2xl bg-[#F2F2F7] px-4 py-3">
+          <p className="text-13 text-muted-foreground">{t('appLabel')}</p>
+          <div className="mt-2 flex items-center rounded-[10px] bg-white px-3.5 py-2.5">
+            <span className="flex-1 text-16 text-foreground">
+              {settingName}
+            </span>
+            <span className="relative h-[31px] w-[51px] rounded-full bg-[#34C759]">
+              <span className="absolute top-[2px] right-[2px] size-[27px] rounded-full bg-white shadow" />
+            </span>
+          </div>
         </div>
-      </div>
-
-      <Button className="mt-6" onClick={openSettings}>
-        {t('openButton')}
-      </Button>
+      </BottomSheet.Body>
+      <BottomSheet.Footer>
+        <Button onClick={openSettings}>{t('openButton')}</Button>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

@@ -26,32 +26,21 @@ export const SettingSheet = ({
   const t = useTranslations('me.settingSheet');
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <div className="flex items-center justify-between">
-        <BottomSheet.Title
-          className="text-17 font-bold"
-          style={{ color: '#111' }}
-        >
-          {title}
-        </BottomSheet.Title>
-        {trailing}
-      </div>
-      {description && (
-        <p className="mt-1 mb-4 text-14 leading-6" style={{ color: '#666' }}>
-          {description}
-        </p>
-      )}
-      {children}
-      <div className="mt-5">
-        <Button
-          type="button"
-          variant="ghost"
-          size="md"
-          className="w-full"
-          onClick={onClose}
-        >
+      <BottomSheet.Header>
+        <div className="flex items-center justify-between">
+          <BottomSheet.Title>{title}</BottomSheet.Title>
+          {trailing}
+        </div>
+        {description && (
+          <BottomSheet.Description>{description}</BottomSheet.Description>
+        )}
+      </BottomSheet.Header>
+      <BottomSheet.Body>{children}</BottomSheet.Body>
+      <BottomSheet.Footer>
+        <Button type="button" variant="ghost" size="md" onClick={onClose}>
           {t('closeButton')}
         </Button>
-      </div>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

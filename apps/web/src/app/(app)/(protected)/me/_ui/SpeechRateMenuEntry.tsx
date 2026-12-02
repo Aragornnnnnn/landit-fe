@@ -118,7 +118,7 @@ export const SpeechRateMenuEntry = () => {
         <div
           role="radiogroup"
           aria-label={t('rateGroupLabel')}
-          className="mt-5 flex gap-0 rounded-[10px] p-1"
+          className="flex gap-0 rounded-[10px] p-1"
           style={{ background: '#F2F2F7' }}
         >
           {SPEECH_RATES.map((option) => {
