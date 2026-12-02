@@ -258,3 +258,52 @@ describe('BottomSheet 구성', () => {
     ).toHaveAccessibleDescription('지금까지 한 대화는 저장돼요.');
   });
 });
+
+describe('BottomSheet 끌기와 누르기', () => {
+  const renderWithButton = () => {
+    const onClick = vi.fn();
+    render(
+      <BottomSheet open onClose={() => {}}>
+        <BottomSheet.Footer>
+          <button onClick={onClick}>지울게요</button>
+        </BottomSheet.Footer>
+      </BottomSheet>,
+    );
+    return {
+      onClick,
+      button: screen.getByRole('button', { name: '지울게요' }),
+    };
+  };
+
+  it('버튼 위에서 시트를 끌고 놓으면 그 버튼은 눌리지 않는다', () => {
+    const { onClick, button } = renderWithButton();
+    fireEvent.pointerDown(button);
+    fireEvent.dragStart(screen.getByRole('dialog'));
+
+    fireEvent.click(button);
+
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('끌고 난 뒤 버튼을 다시 누르면 눌린다', () => {
+    const { onClick, button } = renderWithButton();
+    fireEvent.pointerDown(button);
+    fireEvent.dragStart(screen.getByRole('dialog'));
+
+    fireEvent.pointerDown(button);
+    fireEvent.click(button);
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('끌고 난 뒤 키보드로 버튼을 누르면 눌린다', () => {
+    const { onClick, button } = renderWithButton();
+    fireEvent.pointerDown(button);
+    fireEvent.dragStart(screen.getByRole('dialog'));
+
+    fireEvent.keyDown(button, { key: 'Enter' });
+    fireEvent.click(button);
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});

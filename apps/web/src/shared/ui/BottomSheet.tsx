@@ -1,7 +1,7 @@
 // 공통 바텀 시트 — 아래에서 올라오는 창. Header(제목·설명)·Body(스크롤)·Footer(버튼)로 짜고, 손잡이로 끌어내려 닫는다
 'use client';
 
-import { createContext, use, useId, type ComponentProps } from 'react';
+import { createContext, use, useId, useRef, type ComponentProps } from 'react';
 import { AnimatePresence, motion, useDragControls } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { createPortal } from 'react-dom';
@@ -48,6 +48,7 @@ export function BottomSheet({
     onClose,
   });
   const dragControls = useDragControls();
+  const draggedRef = useRef(false);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -90,6 +91,23 @@ export function BottomSheet({
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 1 }}
             onPointerDown={showHandle ? startDrag : undefined}
+            // 새로 누르면 앞선 끌기는 끝난 것으로 본다 — 터치로 끈 뒤엔 클릭이 오지 않아 표시가 남을 수 있다
+            onPointerDownCapture={() => {
+              draggedRef.current = false;
+            }}
+            onKeyDownCapture={() => {
+              draggedRef.current = false;
+            }}
+            onDragStart={() => {
+              draggedRef.current = true;
+            }}
+            // 끌고 손을 떼면 누른 자리에 클릭이 따라온다 — 시트를 끌다가 버튼이 눌리지 않게 막는다
+            onClickCapture={(event) => {
+              if (!draggedRef.current) return;
+              draggedRef.current = false;
+              event.preventDefault();
+              event.stopPropagation();
+            }}
             onDragEnd={(_, info) => {
               const close = shouldCloseOnDragEnd({
                 offsetY: info.offset.y,
