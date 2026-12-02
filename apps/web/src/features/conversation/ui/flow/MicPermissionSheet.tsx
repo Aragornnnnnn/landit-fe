@@ -34,30 +34,27 @@ export const MicPermissionSheet = ({
 
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <BottomSheet.Title className="text-17 font-bold text-foreground">
-        {t('title')}
-      </BottomSheet.Title>
-
-      {isApp ? (
-        <ol className="mt-4 space-y-2.5 rounded-2xl bg-muted px-4 py-4">
-          {APP_STEPS.map((step, index) => (
-            <li key={step} className="flex items-center gap-3">
-              <span className="flex size-5 flex-none items-center justify-center rounded-full bg-primary text-11 font-bold text-primary-foreground">
-                {index + 1}
-              </span>
-              <span className="text-sm text-foreground">{t(step)}</span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          {t('browserBody')}
-        </p>
+      <BottomSheet.Header>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        {!isApp && (
+          <BottomSheet.Description>{t('browserBody')}</BottomSheet.Description>
+        )}
+      </BottomSheet.Header>
+      {isApp && (
+        <BottomSheet.Body>
+          <ol className="space-y-2.5 rounded-2xl bg-muted px-4 py-4">
+            {APP_STEPS.map((step, index) => (
+              <li key={step} className="flex items-center gap-3">
+                <span className="flex size-5 flex-none items-center justify-center rounded-full bg-primary text-11 font-bold text-primary-foreground">
+                  {index + 1}
+                </span>
+                <span className="text-sm text-foreground">{t(step)}</span>
+              </li>
+            ))}
+          </ol>
+        </BottomSheet.Body>
       )}
-
-      <div
-        className={`mt-5 grid gap-2 ${isApp ? 'grid-cols-2' : 'grid-cols-1'}`}
-      >
+      <BottomSheet.Footer>
         <Button variant="ghost" size="md" onClick={onClose}>
           {t('closeButton')}
         </Button>
@@ -66,7 +63,7 @@ export const MicPermissionSheet = ({
             {t('settingsButton')}
           </Button>
         )}
-      </div>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };
