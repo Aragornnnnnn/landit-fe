@@ -18,7 +18,7 @@ export const PromoGlow = () => {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 overflow-hidden rounded-t-3xl"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-t-3xl"
     >
       <div className="absolute inset-x-0 top-0 h-[150px] bg-gradient-to-b from-primary/8 to-transparent" />
       <div className="absolute top-[22px] left-1/2 -translate-x-1/2">

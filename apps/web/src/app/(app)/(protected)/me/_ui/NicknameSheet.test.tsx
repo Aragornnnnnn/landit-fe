@@ -104,4 +104,23 @@ describe('NicknameSheet', () => {
     finish({ nickname: '래디' });
     await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
+
+  it('닫기 버튼을 누르면 닫힌다', () => {
+    renderSheet('준서');
+
+    fireEvent.click(screen.getByRole('button', { name: '닫기' }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('저장하는 동안에는 닫기 버튼을 눌러도 닫히지 않는다', () => {
+    mocks.updateNickname.mockReturnValue(new Promise(() => {}));
+    renderSheet('준서');
+    fireEvent.change(input(), { target: { value: '준수' } });
+    fireEvent.click(saveButton());
+
+    fireEvent.click(screen.getByRole('button', { name: '닫기' }));
+
+    expect(onClose).not.toHaveBeenCalled();
+  });
 });
