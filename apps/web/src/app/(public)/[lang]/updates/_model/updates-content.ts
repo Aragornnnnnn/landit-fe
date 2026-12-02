@@ -18,6 +18,19 @@ const IMAGE_DIR = '/images/landing/updates';
 
 export const UPDATES: Update[] = [
   {
+    date: '2026-11-26',
+    image: `${IMAGE_DIR}/conversation.webp`,
+    tint: '#e6eefc',
+    ko: {
+      title: '대화 상대의 표정이 살아났어요',
+      body: '내 말에 따라 웃고, 삐지고, 부끄러워해요. 대화는 말풍선으로 편하게 이어져요.',
+    },
+    ja: {
+      title: '会話相手の表情が豊かになりました',
+      body: '話した内容に合わせて笑ったり、すねたり、照れたりします。会話は吹き出しで気軽に続きます。',
+    },
+  },
+  {
     date: '2026-11-05',
     image: `${IMAGE_DIR}/roleplay.webp`,
     jaImage: `${IMAGE_DIR}/ja/roleplay.webp`,
