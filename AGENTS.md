@@ -16,6 +16,7 @@ pnpm install                # 루트에서 한 번 (Node 20.19+ 또는 22.12+, p
 pnpm --filter web dev       # 웹 dev 서버
 pnpm --filter mobile start  # Expo dev 서버
 pnpm lint / typecheck / test / build / format   # 루트에서 turbo 경유 전체 실행
+pnpm storybook              # 공용 컴포넌트 스토리북 (localhost:6006), 작성 규칙은 docs/storybook.md
 ```
 
 ## 컨벤션
