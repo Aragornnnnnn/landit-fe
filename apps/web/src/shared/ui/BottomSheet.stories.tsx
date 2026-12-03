@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
@@ -25,6 +26,13 @@ const meta = {
 - \`BottomSheet.Header\` 안에 \`Title\`(제목)과 \`Description\`(설명)을 넣어요. 제목 모양은 시트가 정해요(20px 굵게).
 - 내용은 \`BottomSheet.Body\`에 넣어요. 화면의 90%를 넘으면 본문만 스크롤돼요.
 - 버튼은 \`BottomSheet.Footer\`에 넣어요. 둘이면 같은 너비로 나란히 놓여요.
+- 주 버튼 하나와 미루거나 그만두는 길을 둘 때는 \`Footer\`를 \`direction="column"\`으로 바꾸고, 아래에 \`BottomSheet.TextButton\`을 넣어요.
+
+### 확인 시트의 버튼
+- 하던 일을 잃을 수 있을 때만 물어요. 되돌릴 수 있는 가벼운 행동에는 묻지 마세요. 묻는 횟수가 많으면 아무도 읽지 않아요.
+- 나가기처럼 떠나는 확인은 떠나는 버튼을 왼쪽 회색, 머무는 버튼을 오른쪽 주황으로 둬요. 실수로 눌러도 하던 일이 안전하게요.
+- 삭제처럼 되돌릴 수 없는 확인은 그만두는 버튼을 왼쪽 회색, 지우는 버튼을 오른쪽 빨강(\`danger\`)으로 둬요.
+- 버튼 글은 "확인/취소" 대신 "나가기/계속하기"처럼 무슨 일이 일어나는지 적어요.
 
 ### 닫는 방법
 - 기본은 손잡이를 잡고 끌어내리거나, 배경을 누르거나, 뒤로가기로 닫아요. 닫기(X) 버튼은 없어요.
@@ -73,7 +81,7 @@ const useSheetOpen = () => {
   return { open, show: () => setOpen(true), hide: () => setOpen(false) };
 };
 
-/** 제목·설명·버튼 두 개의 기본 모양이에요. 손잡이를 끌어내리거나 배경을 눌러 닫아 보세요. (스몰톡 나가기 시트) */
+/** 제목·설명·버튼 두 개의 기본 모양이에요. 손잡이를 끌어내리거나 배경을 눌러 닫아 보세요. */
 export const Default: Story = {
   render: function Render() {
     const t = useTranslations('conversation.smallTalkExitSheet');
@@ -95,6 +103,112 @@ export const Default: Story = {
             <Button size="md" onClick={sheet.hide}>
               {t('closeButton')}
             </Button>
+          </BottomSheet.Footer>
+        </BottomSheet>
+      </>
+    );
+  },
+};
+
+/** 떠나려는 사람에게 한 번 더 묻는 확인 시트예요. 머무는 버튼이 오른쪽 주황이에요. (대화 나가기 시트) */
+export const Confirm: Story = {
+  render: function Render() {
+    const t = useTranslations('conversation.exitConfirmSheet');
+    const sheet = useSheetOpen();
+    return (
+      <>
+        <Button onClick={sheet.show}>시트 열기</Button>
+        <BottomSheet open={sheet.open} onClose={sheet.hide}>
+          <BottomSheet.Header align="center">
+            <Image
+              src="/images/character/landy-crying.webp"
+              alt=""
+              width={96}
+              height={96}
+              className="mb-1 size-24"
+            />
+            <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+            <BottomSheet.Description>
+              {t('description')}
+            </BottomSheet.Description>
+          </BottomSheet.Header>
+          <BottomSheet.Footer>
+            <Button variant="ghost" size="md" onClick={sheet.hide}>
+              {t('confirmButton')}
+            </Button>
+            <Button size="md" onClick={sheet.hide}>
+              {t('continueButton')}
+            </Button>
+          </BottomSheet.Footer>
+        </BottomSheet>
+      </>
+    );
+  },
+};
+
+/** 되돌릴 수 없는 일을 묻는 확인 시트예요. 지우는 버튼이 오른쪽 빨강이에요. (시나리오 삭제 시트) */
+export const ConfirmDanger: Story = {
+  render: function Render() {
+    const t = useTranslations('roleplay.delete');
+    const sheet = useSheetOpen();
+    return (
+      <>
+        <Button onClick={sheet.show}>시트 열기</Button>
+        <BottomSheet open={sheet.open} onClose={sheet.hide}>
+          <BottomSheet.Header align="center">
+            <Image
+              src="/images/character/landy-bad.webp"
+              alt=""
+              width={96}
+              height={96}
+              className="mb-1 size-24"
+            />
+            <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+            <BottomSheet.Description>
+              {t('emptyDescription')}
+            </BottomSheet.Description>
+          </BottomSheet.Header>
+          <BottomSheet.Footer>
+            <Button variant="ghost" size="md" onClick={sheet.hide}>
+              {t('keepButton')}
+            </Button>
+            <Button variant="danger" size="md" onClick={sheet.hide}>
+              {t('confirmButton')}
+            </Button>
+          </BottomSheet.Footer>
+        </BottomSheet>
+      </>
+    );
+  },
+};
+
+/** 주 버튼 아래에 글자 버튼을 둔 시트예요. (스몰톡 나가기 시트) */
+export const WithTextButton: Story = {
+  render: function Render() {
+    const t = useTranslations('conversation.smallTalkExitSheet');
+    const sheet = useSheetOpen();
+    return (
+      <>
+        <Button onClick={sheet.show}>시트 열기</Button>
+        <BottomSheet open={sheet.open} onClose={sheet.hide}>
+          <BottomSheet.Header align="center">
+            <Image
+              src="/images/character/landy-goodbye-card.webp"
+              alt=""
+              width={96}
+              height={96}
+              className="mb-1 size-24"
+            />
+            <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+            <BottomSheet.Description>
+              {t('description')}
+            </BottomSheet.Description>
+          </BottomSheet.Header>
+          <BottomSheet.Footer direction="column">
+            <Button onClick={sheet.hide}>{t('closeButton')}</Button>
+            <BottomSheet.TextButton onClick={sheet.hide}>
+              {t('completeButton')}
+            </BottomSheet.TextButton>
           </BottomSheet.Footer>
         </BottomSheet>
       </>
