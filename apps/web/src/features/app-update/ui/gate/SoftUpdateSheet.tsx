@@ -15,31 +15,25 @@ export const SoftUpdateSheet = ({ reason, onClose }: SoftUpdateSheetProps) => {
   const t = useTranslations('appUpdate.softUpdate');
   return (
     <BottomSheet open onClose={onClose}>
-      <div className="flex flex-col items-center text-center">
+      <BottomSheet.Header align="center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/character/landy-fighting.webp"
           alt={t('mascotLabel')}
-          className="object-contain"
+          className="mb-4 object-contain"
           style={{ width: 120, height: 120 }}
         />
-        <BottomSheet.Title className="mt-4 text-lg font-bold text-foreground">
-          {t('title')}
-        </BottomSheet.Title>
-        <p className="mt-4 text-sm leading-6 text-muted-foreground">
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>
           {reason?.trim() || t('defaultReasonBody')}
-        </p>
-      </div>
-      <Button className="mt-5" onClick={goToStore}>
-        {t('updateButton')}
-      </Button>
-      <button
-        type="button"
-        className="mt-4 w-full text-center text-sm font-semibold text-foreground"
-        onClick={onClose}
-      >
-        {t('laterButton')}
-      </button>
+        </BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Footer direction="column">
+        <Button onClick={goToStore}>{t('updateButton')}</Button>
+        <BottomSheet.TextButton onClick={onClose}>
+          {t('laterButton')}
+        </BottomSheet.TextButton>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

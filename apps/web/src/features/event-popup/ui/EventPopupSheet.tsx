@@ -8,7 +8,7 @@ import { Button } from '@/shared/ui/Button';
 
 // 시트의 위·옆 여백(24px)을 걷어 내 이미지가 시트 위쪽을 꽉 채우게 한다 — 모서리는 시트와 같이 둥글게 잘린다
 const FULL_BLEED =
-  '-mx-6 -mt-6 block w-[calc(100%+3rem)] overflow-hidden rounded-t-3xl';
+  '-mx-6 -mt-6 block shrink-0 w-[calc(100%+3rem)] overflow-hidden rounded-t-3xl';
 
 export const EventPopupSheet = ({
   open,
@@ -35,28 +35,26 @@ export const EventPopupSheet = ({
   );
 
   return (
-    <BottomSheet open={open} onClose={onClose}>
-      {/* 문구가 이미지 안에 있어 보이는 제목은 없다 */}
+    <BottomSheet open={open} onClose={onClose} showHandle={false}>
+      {/* 문구가 이미지 안에 있어 보이는 제목은 없다. 손잡이는 이미지에 겹쳐 안 보여 끈다 — 닫기는 아래 글자 버튼이 맡는다 */}
       <BottomSheet.Title className="sr-only">{label}</BottomSheet.Title>
       {onOpenDetail ? (
-        <>
-          <button type="button" className={FULL_BLEED} onClick={onOpenDetail}>
-            {image}
-          </button>
-          <Button size="md" className="mt-4" onClick={onOpenDetail}>
-            {t('detailButton')}
-          </Button>
-        </>
+        <button type="button" className={FULL_BLEED} onClick={onOpenDetail}>
+          {image}
+        </button>
       ) : (
         <div className={FULL_BLEED}>{image}</div>
       )}
-      <button
-        type="button"
-        className={`${onOpenDetail ? 'mt-3' : 'mt-4'} w-full text-center text-sm font-semibold text-muted-foreground`}
-        onClick={onClose}
-      >
-        {t('closeButton')}
-      </button>
+      <BottomSheet.Footer direction="column">
+        {onOpenDetail && (
+          <Button size="md" onClick={onOpenDetail}>
+            {t('detailButton')}
+          </Button>
+        )}
+        <BottomSheet.TextButton onClick={onClose}>
+          {t('closeButton')}
+        </BottomSheet.TextButton>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

@@ -46,13 +46,7 @@ vi.mock('@/features/alarm/ui/TimeWheel', () => ({
     return null;
   },
 }));
-vi.mock('@/shared/ui/BottomSheet', () => ({
-  BottomSheet: Object.assign(
-    ({ open, children }: { open: boolean; children: React.ReactNode }) =>
-      open ? <div>{children}</div> : null,
-    { Title: (props: React.ComponentProps<'h2'>) => <h2 {...props} /> },
-  ),
-}));
+vi.mock('motion/react', () => import('@/shared/motion/test-double'));
 
 const pickTime = (time: { hour: number; minute: number }) => {
   mocks.picked = time;

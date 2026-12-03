@@ -18,23 +18,19 @@ export const NotificationConsentSheet = ({
   const t = useTranslations('notification.consentSheet');
   return (
     <BottomSheet open onClose={onDismiss}>
-      <LockScreenMockup />
-      <BottomSheet.Title className="mt-5 text-center text-lg font-bold text-foreground">
-        {t('title')}
-      </BottomSheet.Title>
-      <p className="mt-1 text-center text-sm leading-6 text-muted-foreground">
-        {t('subtitle')}
-      </p>
-      <Button className="mt-5" onClick={onAccept}>
-        {t('acceptButton')}
-      </Button>
-      <button
-        type="button"
-        className="mt-4 w-full text-center text-sm font-semibold text-muted-foreground"
-        onClick={onDismiss}
-      >
-        {t('laterButton')}
-      </button>
+      <BottomSheet.Header align="center">
+        <div className="mb-5 w-full text-left">
+          <LockScreenMockup />
+        </div>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>{t('subtitle')}</BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Footer direction="column">
+        <Button onClick={onAccept}>{t('acceptButton')}</Button>
+        <BottomSheet.TextButton onClick={onDismiss}>
+          {t('laterButton')}
+        </BottomSheet.TextButton>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

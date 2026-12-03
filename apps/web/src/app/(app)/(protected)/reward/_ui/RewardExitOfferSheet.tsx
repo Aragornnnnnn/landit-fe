@@ -31,7 +31,7 @@ export const RewardExitOfferSheet = ({
 
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <div className="flex flex-col items-center text-center">
+      <BottomSheet.Header align="center">
         <span className="rounded-md bg-destructive px-2 py-0.5 text-12 font-bold text-white">
           신규 회원 특가
         </span>
@@ -39,39 +39,37 @@ export const RewardExitOfferSheet = ({
           {'잠깐! 지금 시작하면\n프리미엄이 사실상 '}
           <span className="text-primary">0원</span>이에요
         </BottomSheet.Title>
-      </div>
+      </BottomSheet.Header>
 
-      <div className="mt-5 rounded-[20px] border-2 border-primary bg-[#fffcf8] px-4 py-3.5 text-left">
-        <p className="text-15 font-bold text-[#c4601f]">
-          {offer.days}일 프리미엄 이용권
-        </p>
-        <p className="mt-1 flex items-baseline gap-1.5">
-          <span className="text-13 font-medium text-[#b1aaa3] line-through">
-            {formatWon(listPrice)}
-          </span>
-          <span className="text-lg font-black text-primary">
-            {discountPercentOf(offer.priceWon, listPrice)}%
-          </span>
-          <span className="text-22 font-black text-foreground tabular-nums">
-            {formatWon(offer.priceWon)}
-          </span>
-        </p>
-        <p className="mt-2 flex items-center gap-1.5 border-t border-[#f1ebe3] pt-2 text-13 font-medium text-[#5f5953]">
-          <Coin size={18} />
-          꾸준히 하면 결제한 {formatWon(offer.priceWon)}도 돌려받아요
-        </p>
-      </div>
+      <BottomSheet.Body>
+        <div className="rounded-[20px] border-2 border-primary bg-[#fffcf8] px-4 py-3.5 text-left">
+          <p className="text-15 font-bold text-[#c4601f]">
+            {offer.days}일 프리미엄 이용권
+          </p>
+          <p className="mt-1 flex items-baseline gap-1.5">
+            <span className="text-13 font-medium text-[#b1aaa3] line-through">
+              {formatWon(listPrice)}
+            </span>
+            <span className="text-lg font-black text-primary">
+              {discountPercentOf(offer.priceWon, listPrice)}%
+            </span>
+            <span className="text-22 font-black text-foreground tabular-nums">
+              {formatWon(offer.priceWon)}
+            </span>
+          </p>
+          <p className="mt-2 flex items-center gap-1.5 border-t border-[#f1ebe3] pt-2 text-13 font-medium text-[#5f5953]">
+            <Coin size={18} />
+            꾸준히 하면 결제한 {formatWon(offer.priceWon)}도 돌려받아요
+          </p>
+        </div>
+      </BottomSheet.Body>
 
-      <div className="mt-5 flex flex-col items-center gap-1">
+      <BottomSheet.Footer direction="column">
         <Button onClick={onStart}>신규 특가로 시작하기</Button>
-        <button
-          type="button"
-          onClick={onLeave}
-          className="px-4 py-3 text-15 font-medium text-muted-foreground"
-        >
+        <BottomSheet.TextButton onClick={onLeave}>
           혜택 포기하기
-        </button>
-      </div>
+        </BottomSheet.TextButton>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };
