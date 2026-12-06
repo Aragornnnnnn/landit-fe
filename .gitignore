@@ -19,5 +19,8 @@ node_modules/
 apps/mobile/android/
 apps/mobile/ios/
 
+# 스토리북 빌드 산출물 (pnpm build-storybook)
+storybook-static/
+
 # 로컬 빌드 산출물 (eas build --local --output)
 apps/mobile/out/
