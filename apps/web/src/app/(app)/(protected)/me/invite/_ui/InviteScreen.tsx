@@ -387,31 +387,34 @@ const InfoSheet = ({
   onClose: () => void;
 }) => (
   <BottomSheet open={open} onClose={onClose}>
-    <BottomSheet.Title className="text-lg font-black text-foreground">
-      친구 초대 안내
-    </BottomSheet.Title>
-    <ul className="mt-3 flex flex-col gap-2 text-14 leading-[1.55] font-medium break-keep text-foreground/80">
-      <InfoItem>
-        적립금은 100일 프리미엄 이용권을 결제하면, 100일 뒤 환급금과 함께
-        돌려받아요.
-      </InfoItem>
-      <InfoItem>
-        친구 1명당 {formatWon(offer.inviterWon)}
-        {offer.maxWon !== null && `, 최대 ${formatWon(offer.maxWon)}까지`}{' '}
-        적립돼요.
-      </InfoItem>
-      <InfoItem>이벤트는 11월 20일(금)까지예요.</InfoItem>
-      <InfoItem>
-        이벤트는 일찍 끝나거나 적립 금액이 바뀔 수 있으며, 이미 적립된 금액은
-        유지돼요.
-      </InfoItem>
-      <InfoItem>
-        부정한 방법으로 참여하면 적립이 취소되고, 서비스 이용이 제한될 수
-        있어요.
-      </InfoItem>
-    </ul>
-    <Button className="mt-6" onClick={onClose}>
-      확인했어요
-    </Button>
+    <BottomSheet.Header>
+      <BottomSheet.Title>친구 초대 안내</BottomSheet.Title>
+    </BottomSheet.Header>
+    <BottomSheet.Body>
+      <ul className="flex flex-col gap-2 text-14 leading-[1.55] font-medium break-keep text-foreground/80">
+        <InfoItem>
+          적립금은 100일 프리미엄 이용권을 결제하면, 100일 뒤 환급금과 함께
+          돌려받아요.
+        </InfoItem>
+        <InfoItem>
+          친구 1명당 {formatWon(offer.inviterWon)}
+          {offer.maxWon !== null &&
+            `, 최대 ${formatWon(offer.maxWon)}까지`}{' '}
+          적립돼요.
+        </InfoItem>
+        <InfoItem>이벤트는 11월 20일(금)까지예요.</InfoItem>
+        <InfoItem>
+          이벤트는 일찍 끝나거나 적립 금액이 바뀔 수 있으며, 이미 적립된 금액은
+          유지돼요.
+        </InfoItem>
+        <InfoItem>
+          부정한 방법으로 참여하면 적립이 취소되고, 서비스 이용이 제한될 수
+          있어요.
+        </InfoItem>
+      </ul>
+    </BottomSheet.Body>
+    <BottomSheet.Footer>
+      <Button onClick={onClose}>확인했어요</Button>
+    </BottomSheet.Footer>
   </BottomSheet>
 );

@@ -1,5 +1,4 @@
 // 시나리오 삭제 확인 — 남겨 두기가 왼쪽 고스트, 지우기가 오른쪽 빨간 버튼이다.
-// 공용 ConfirmSheet는 오른쪽이 계속하기(주황)라 위험 동작을 오른쪽에 둘 수 없어 따로 그린다
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
@@ -26,24 +25,22 @@ export const DeleteScenarioSheet = ({
 
   return (
     <BottomSheet open={scenario !== null} onClose={onClose}>
-      <div className="flex flex-col items-center text-center">
+      <BottomSheet.Header align="center">
         <Image
           src="/images/character/landy-bad.webp"
           alt=""
           width={96}
           height={96}
-          className="size-24"
+          className="mb-1 size-24"
         />
-        <BottomSheet.Title className="mt-1 text-17 font-bold break-keep text-foreground">
-          {t('title')}
-        </BottomSheet.Title>
-        <p className="mt-2 text-sm leading-6 break-keep text-muted-foreground">
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>
           {scenario?.lastPlayedAt
             ? t.rich('description', lineBreak)
             : t('emptyDescription')}
-        </p>
-      </div>
-      <div className="mt-5 grid grid-cols-2 gap-2">
+        </BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Footer>
         <Button variant="ghost" size="md" onClick={onClose}>
           {t('keepButton')}
         </Button>
@@ -55,7 +52,7 @@ export const DeleteScenarioSheet = ({
         >
           {t('confirmButton')}
         </Button>
-      </div>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

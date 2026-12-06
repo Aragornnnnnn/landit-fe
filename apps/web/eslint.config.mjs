@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    // 스토리북 빌드 산출물
+    'storybook-static/**',
   ]),
   {
     rules: {

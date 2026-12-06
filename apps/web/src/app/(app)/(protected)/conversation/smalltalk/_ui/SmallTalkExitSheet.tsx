@@ -31,39 +31,35 @@ export const SmallTalkExitSheet = ({
   const t = useTranslations('conversation.smallTalkExitSheet');
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <div className="flex flex-col items-center text-center">
+      <BottomSheet.Header align="center">
         <Image
           src="/images/character/landy-goodbye-card.webp"
           alt=""
           width={96}
           height={96}
-          className="size-24"
+          className="mb-1 size-24"
         />
-        <BottomSheet.Title className="mt-1 text-17 font-bold break-keep text-foreground">
-          {t('title')}
-        </BottomSheet.Title>
-        <p className="mt-2 text-sm leading-6 break-keep text-muted-foreground">
-          {t('description')}
-        </p>
-      </div>
-      <div className="mt-4 rounded-2xl bg-selected px-4 py-3 text-left">
-        <p className="text-13 font-semibold text-accent">
-          {t('goodbyeCaption')}
-        </p>
-        <p className="mt-1 text-sm font-medium text-foreground">
-          “{goodbyePhrase}”
-        </p>
-      </div>
-      <Button className="mt-5" disabled={completing} onClick={onClose}>
-        {t('closeButton')}
-      </Button>
-      <button
-        disabled={completing}
-        onClick={onComplete}
-        className="mx-auto mt-3 block px-4 py-2 text-sm font-medium text-muted-foreground underline underline-offset-4 disabled:opacity-45"
-      >
-        {t('completeButton')}
-      </button>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>{t('description')}</BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Body>
+        <div className="rounded-2xl bg-selected px-4 py-3 text-left">
+          <p className="text-13 font-semibold text-accent">
+            {t('goodbyeCaption')}
+          </p>
+          <p className="mt-1 text-sm font-medium text-foreground">
+            “{goodbyePhrase}”
+          </p>
+        </div>
+      </BottomSheet.Body>
+      <BottomSheet.Footer direction="column">
+        <Button disabled={completing} onClick={onClose}>
+          {t('closeButton')}
+        </Button>
+        <BottomSheet.TextButton disabled={completing} onClick={onComplete}>
+          {t('completeButton')}
+        </BottomSheet.TextButton>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };

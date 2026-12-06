@@ -83,7 +83,7 @@ export const FontScaleMenuEntry = () => {
       >
         {/* 휴대폰 설정처럼 「작은 가 — 바 — 큰 가」. 옮기는 순간 시트 뒤 화면 글자가 바뀌어 따로 미리보기를 두지 않는다.
             바·「가」·이름은 배율을 받지 않는 고정 크기다 — 옮길 때마다 바가 커지면 손가락 아래 자리가 흔들린다 */}
-        <div className="mt-5 flex items-center gap-3.5 [--font-scale:1]">
+        <div className="flex items-center gap-3.5 [--font-scale:1]">
           <span className="text-13 font-medium text-[#6B7280]" aria-hidden>
             {t('smallSampleLabel')}
           </span>

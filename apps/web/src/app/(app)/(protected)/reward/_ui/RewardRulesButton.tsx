@@ -37,19 +37,21 @@ export const RewardRulesButton = ({
         <InfoIcon size={22} />
       </button>
       <BottomSheet open={open} onClose={() => setOpen(false)}>
-        <div>
-          <BottomSheet.Title className="text-18 font-black text-foreground">
+        <BottomSheet.Header>
+          <BottomSheet.Title>
             {dailyWon === null ? '환급 규칙' : '이렇게 환급돼요'}
           </BottomSheet.Title>
-          <div className="mt-4 mb-6">
-            {dailyWon === null ? (
-              <RewardRuleList dailyWon={dailyWon} />
-            ) : (
-              <CoinStackCard offer={rewardOfferOf(dailyWon * CHALLENGE_DAYS)} />
-            )}
-          </div>
+        </BottomSheet.Header>
+        <BottomSheet.Body>
+          {dailyWon === null ? (
+            <RewardRuleList dailyWon={dailyWon} />
+          ) : (
+            <CoinStackCard offer={rewardOfferOf(dailyWon * CHALLENGE_DAYS)} />
+          )}
+        </BottomSheet.Body>
+        <BottomSheet.Footer>
           <Button onClick={() => setOpen(false)}>확인</Button>
-        </div>
+        </BottomSheet.Footer>
       </BottomSheet>
     </>
   );

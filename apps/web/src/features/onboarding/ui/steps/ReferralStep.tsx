@@ -17,7 +17,8 @@ import { track } from '@/shared/analytics';
 import { useBackPress } from '@/shared/bridge/useBackPress';
 import { formatWon } from '@/shared/lib/won';
 import { reportWarning } from '@/shared/monitoring/report';
-import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
+import { BottomSheet } from '@/shared/ui/BottomSheet';
+import { Button } from '@/shared/ui/Button';
 import { ClipboardPasteIcon } from '@/shared/ui/Icons';
 import { showToast } from '@/shared/ui/toast';
 
@@ -250,20 +251,35 @@ const CodeEntry = ({
         )}
       </div>
 
-      <ConfirmSheet
-        open={askingSkip}
-        title="친구에게 받은 메시지를 확인해 보세요"
-        description="건너뛰면 나중에는 코드를 넣을 수 없어요"
-        confirmLabel="코드 없이 계속할게요"
-        continueLabel="코드 찾아볼게요"
-        onConfirm={() => {
-          setLeaving(true);
-          setAskingSkip(false);
-          onSkip();
-        }}
-        onClose={() => setAskingSkip(false)}
-        extra={<CodeSample />}
-      />
+      <BottomSheet open={askingSkip} onClose={() => setAskingSkip(false)}>
+        <BottomSheet.Header>
+          <BottomSheet.Title>
+            친구에게 받은 메시지를 확인해 보세요
+          </BottomSheet.Title>
+          <BottomSheet.Description>
+            건너뛰면 나중에는 코드를 넣을 수 없어요
+          </BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Body>
+          <CodeSample />
+        </BottomSheet.Body>
+        <BottomSheet.Footer>
+          <Button
+            variant="ghost"
+            size="md"
+            onClick={() => {
+              setLeaving(true);
+              setAskingSkip(false);
+              onSkip();
+            }}
+          >
+            코드 없이 계속할게요
+          </Button>
+          <Button size="md" onClick={() => setAskingSkip(false)}>
+            코드 찾아볼게요
+          </Button>
+        </BottomSheet.Footer>
+      </BottomSheet>
 
       {/* 등록을 보내는 동안 화면을 투명하게 덮는다 — 그새 코드를 바꾸거나 건너뛰거나 뒤로 가 결과를 놓치지 않게 */}
       {register.isPending && <div aria-hidden className="fixed inset-0 z-50" />}

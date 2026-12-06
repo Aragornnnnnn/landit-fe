@@ -4,7 +4,8 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
-import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
+import { BottomSheet } from '@/shared/ui/BottomSheet';
+import { Button } from '@/shared/ui/Button';
 
 interface ExpressionExitSheetProps {
   open: boolean;
@@ -19,23 +20,26 @@ export const ExpressionExitSheet = ({
 }: ExpressionExitSheetProps) => {
   const t = useTranslations('expression.exitSheet');
   return (
-    <ConfirmSheet
-      open={open}
-      title={t('title')}
-      description={t('description')}
-      confirmLabel={t('confirmButton')}
-      continueLabel={t('continueButton')}
-      onConfirm={onConfirm}
-      onClose={onClose}
-      top={
+    <BottomSheet open={open} onClose={onClose}>
+      <BottomSheet.Header align="center">
         <Image
           src="/images/character/landy-crying.webp"
           alt=""
           width={96}
           height={96}
-          className="size-24"
+          className="mb-1 size-24"
         />
-      }
-    />
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>{t('description')}</BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Footer>
+        <Button variant="ghost" size="md" onClick={onConfirm}>
+          {t('confirmButton')}
+        </Button>
+        <Button size="md" onClick={onClose}>
+          {t('continueButton')}
+        </Button>
+      </BottomSheet.Footer>
+    </BottomSheet>
   );
 };

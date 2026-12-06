@@ -26,32 +26,27 @@ export const RoleplayExitSheet = ({
   const t = useTranslations('conversation.roleplayExitSheet');
   return (
     <BottomSheet open={open} onClose={onClose}>
-      <div className="flex flex-col items-center text-center">
+      <BottomSheet.Header align="center">
         <Image
           src="/images/character/landy-wave.webp"
           alt=""
           width={120}
           height={120}
-          className="size-30"
+          className="mb-2 size-30"
         />
-        <BottomSheet.Title className="mt-2 text-xl font-bold break-keep text-foreground">
-          {t('title')}
-        </BottomSheet.Title>
-        <p className="mt-2 text-15 leading-6 break-keep text-muted-foreground">
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>
           {t.rich('description', lineBreak)}
-        </p>
-      </div>
-      <Button className="mt-6" loading={completing} onClick={onComplete}>
-        {t('completeButton')}
-      </Button>
-      <button
-        type="button"
-        disabled={completing}
-        onClick={onClose}
-        className="mt-2 h-12 w-full text-15 font-medium text-muted-foreground active:opacity-70 disabled:opacity-45"
-      >
-        {t('continueButton')}
-      </button>
+        </BottomSheet.Description>
+      </BottomSheet.Header>
+      <BottomSheet.Footer direction="column">
+        <Button loading={completing} onClick={onComplete}>
+          {t('completeButton')}
+        </Button>
+        <BottomSheet.TextButton disabled={completing} onClick={onClose}>
+          {t('continueButton')}
+        </BottomSheet.TextButton>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };
