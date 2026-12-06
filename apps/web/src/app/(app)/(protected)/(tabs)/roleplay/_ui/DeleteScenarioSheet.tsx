@@ -1,5 +1,4 @@
 // 시나리오 삭제 확인 — 남겨 두기가 왼쪽 고스트, 지우기가 오른쪽 빨간 버튼이다.
-// 공용 ConfirmSheet는 오른쪽이 계속하기(주황)라 위험 동작을 오른쪽에 둘 수 없어 따로 그린다
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
