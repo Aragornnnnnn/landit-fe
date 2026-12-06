@@ -28,7 +28,7 @@ const IconGallery = ({
 );
 
 const meta = {
-  title: 'Media/Icons',
+  title: 'Components/Media/Icons',
   component: IconGallery,
   parameters: {
     docs: {

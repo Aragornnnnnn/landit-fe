@@ -6,7 +6,7 @@ import { HeaderAction } from './HeaderAction';
 import { CalendarIcon, MailIcon, UserIcon } from './Icons';
 
 const meta = {
-  title: 'Navigation/HeaderAction',
+  title: 'Components/Navigation/HeaderAction',
   component: HeaderAction,
   parameters: {
     docs: {

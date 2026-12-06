@@ -6,7 +6,7 @@ import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 
 const meta = {
-  title: 'Overlays/BottomSheet',
+  title: 'Components/Overlays/BottomSheet',
   component: BottomSheet,
   parameters: {
     // 화면 위에 덮이는 부품이라 문서에서도 폰 한 장 크기 안에 띄운다

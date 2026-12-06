@@ -16,11 +16,18 @@ pnpm build-storybook   # 정적 빌드 (apps/web/storybook-static, 커밋하지 
 - 앱과 같은 `globals.css`(Pretendard, 색 토큰)와 문구(next-intl)가 깔려 있다.
 - 툴바에서 언어(한국어/日本語)와 폰 크기(375, 320 SE, 430)를 바꿀 수 있다. 기본은 한국어, 375px다.
 
+## 디자인 토큰 (Foundations)
+
+사이드바 맨 위 Foundations에 색(Colors), 글자 크기(Typography), 둥글기(Radius) 페이지가 있다. 값은 `globals.css`의 `@theme` 블록에서 바로 읽으므로, 토큰을 바꾸면 페이지도 같이 바뀐다. 따로 고칠 것은 없다.
+
+- 읽는 규칙과 쓰임 세기는 `apps/web/src/shared/design-tokens/`의 순수 함수와 테스트가 맡는다.
+- 새 토큰 갈래(예: 여백)를 더하면 `theme-tokens.ts`에 갈래를 더하고 페이지를 하나 만든다.
+
 ## 스토리 쓰는 법
 
 컴포넌트 옆에 `X.stories.tsx`를 둔다. 문서 구성은 당근 시드·토스 TDS를 따른다.
 
-1. **title** — `묶음/컴포넌트명`. 묶음은 Actions, Overlays, Feedback, Navigation, Progress, Media, Layout 중 하나.
+1. **title** — `Components/묶음/컴포넌트명`. 묶음은 Actions, Overlays, Feedback, Navigation, Progress, Media, Layout 중 하나.
 2. **component 설명**(`parameters.docs.description.component`) — 순서대로 쓴다.
    - 한 줄 소개: 무엇인지 쉬운 말로
    - `### 언제 쓰나요`
