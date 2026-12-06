@@ -1,6 +1,7 @@
 // BottomSheet 스토리 — 화면 아래에서 올라오는 공용 시트의 문서와 예시
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { useTranslations } from 'next-intl';
 
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
@@ -20,15 +21,22 @@ const meta = {
 - 나가기·삭제처럼 한 번 더 확인받을 때 써요.
 - 몇 가지 중 하나를 고르게 할 때(더 보기 메뉴, 설정 값) 써요.
 
-### 이렇게 쓰지 마세요
-- 내용이 길어 스크롤이 길어지면 시트 대신 새 화면으로 보여 주세요.
-- 시트 위에 또 시트를 겹치지 마세요.
+### 짜는 법
+- \`BottomSheet.Header\` 안에 \`Title\`(제목)과 \`Description\`(설명)을 넣어요. 제목 모양은 시트가 정해요(20px 굵게).
+- 내용은 \`BottomSheet.Body\`에 넣어요. 화면의 90%를 넘으면 본문만 스크롤돼요.
+- 버튼은 \`BottomSheet.Footer\`에 넣어요. 둘이면 같은 너비로 나란히 놓여요.
 
 ### 닫는 방법
-배경을 누르거나, Escape 키, 안드로이드 뒤로가기로 닫혀요. 여러 개가 겹쳐 있으면 맨 위 하나만 닫혀요.
+- 기본은 손잡이를 잡고 끌어내리거나, 배경을 누르거나, 뒤로가기로 닫아요. 닫기(X) 버튼은 없어요.
+- 실수로 닫히면 안 되는 시트(이름 입력, 탈퇴)는 \`showHandle={false}\`로 손잡이와 끌어내리기를 끄고, \`showCloseButton\`으로 닫기 버튼을 켜요.
+- 본문과 입력칸을 눌러서는 끌리지 않아요. 스크롤과 글자 선택이 먼저예요.
+
+### 이렇게 쓰지 마세요
+- 내용이 화면의 90%를 넘을 만큼 길면 시트 대신 새 화면으로 보여 주세요.
+- 시트 위에 또 시트를 겹치지 마세요.
 
 ### 접근성
-\`BottomSheet.Title\`로 제목을 넣으면 화면 낭독기가 그 제목을 시트 이름으로 읽어요. 제목이 없으면 이름 없는 창이 되니 꼭 넣어 주세요.
+\`BottomSheet.Title\`은 시트 이름으로, \`BottomSheet.Description\`은 시트 설명으로 화면 낭독기가 읽어요. 제목이 없으면 이름 없는 창이 되니 꼭 넣어 주세요.
 `,
       },
     },
@@ -38,11 +46,20 @@ const meta = {
     open: { description: '시트가 열려 있는지예요.' },
     onClose: {
       description:
-        '배경·Escape·뒤로가기로 닫으려 할 때 불려요. 여기서 `open`을 `false`로 바꿔야 실제로 닫혀요.',
+        '끌어내리기·배경·Escape·뒤로가기·닫기 버튼으로 닫으려 할 때 불려요. 여기서 `open`을 `false`로 바꿔야 실제로 닫혀요.',
     },
     children: {
+      description: '`Header`·`Body`·`Footer`로 짠 시트 안 내용이에요.',
+    },
+    showHandle: {
       description:
-        '시트 안 내용이에요. 맨 위에 `BottomSheet.Title`을 넣어 주세요.',
+        '손잡이를 보여 줄지예요. 끄면 끌어내려 닫는 동작도 같이 꺼져요.',
+      table: { defaultValue: { summary: 'true' } },
+    },
+    showCloseButton: {
+      description:
+        '오른쪽 위 닫기(X) 버튼을 보여 줄지예요. 실수로 닫히면 안 되는 시트에서 켜요.',
+      table: { defaultValue: { summary: 'false' } },
     },
   },
 } satisfies Meta<typeof BottomSheet>;
@@ -50,50 +67,103 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const SheetDemo = ({ body }: { body: React.ReactNode }) => {
+// 시트 안 문구는 실제 화면의 문구 키를 그대로 쓴다 — 툴바에서 언어를 바꾸면 일본어로도 볼 수 있다
+const useSheetOpen = () => {
   const [open, setOpen] = useState(true);
-  return (
-    <>
-      <Button onClick={() => setOpen(true)}>시트 열기</Button>
-      <BottomSheet open={open} onClose={() => setOpen(false)}>
-        <BottomSheet.Title className="text-17 font-bold text-foreground">
-          시트 제목
-        </BottomSheet.Title>
-        {body}
-        <div className="mt-5">
-          <Button size="md" onClick={() => setOpen(false)}>
-            확인
-          </Button>
-        </div>
-      </BottomSheet>
-    </>
-  );
+  return { open, show: () => setOpen(true), hide: () => setOpen(false) };
 };
 
-/** 제목·설명·버튼으로 이루어진 기본 모양이에요. 배경을 눌러 닫아 보세요. */
+/** 제목·설명·버튼 두 개의 기본 모양이에요. 손잡이를 끌어내리거나 배경을 눌러 닫아 보세요. (스몰톡 나가기 시트) */
 export const Default: Story = {
-  render: () => (
-    <SheetDemo
-      body={
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          설명을 적는 자리예요.
-        </p>
-      }
-    />
-  ),
+  render: function Render() {
+    const t = useTranslations('conversation.smallTalkExitSheet');
+    const sheet = useSheetOpen();
+    return (
+      <>
+        <Button onClick={sheet.show}>시트 열기</Button>
+        <BottomSheet open={sheet.open} onClose={sheet.hide}>
+          <BottomSheet.Header>
+            <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+            <BottomSheet.Description>
+              {t('description')}
+            </BottomSheet.Description>
+          </BottomSheet.Header>
+          <BottomSheet.Footer>
+            <Button variant="ghost" size="md" onClick={sheet.hide}>
+              {t('completeButton')}
+            </Button>
+            <Button size="md" onClick={sheet.hide}>
+              {t('closeButton')}
+            </Button>
+          </BottomSheet.Footer>
+        </BottomSheet>
+      </>
+    );
+  },
 };
 
-/** 내용이 아주 긴 경우예요. 지금은 높이 제한이 없어 화면 위로 넘쳐요. LAN-894에서 고칠 모습이에요. */
+/** 실수로 닫히면 안 되는 시트예요. 손잡이를 끄고 닫기 버튼을 켰어요. (닉네임 바꾸기 시트) */
+export const WithCloseButton: Story = {
+  render: function Render() {
+    const t = useTranslations('me.nicknameSheet');
+    const sheet = useSheetOpen();
+    return (
+      <>
+        <Button onClick={sheet.show}>시트 열기</Button>
+        <BottomSheet
+          open={sheet.open}
+          onClose={sheet.hide}
+          showHandle={false}
+          showCloseButton
+        >
+          <BottomSheet.Header>
+            <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+            <BottomSheet.Description>{t('subtitle')}</BottomSheet.Description>
+          </BottomSheet.Header>
+          <BottomSheet.Body>
+            <input
+              aria-label={t('inputLabel')}
+              placeholder={t('inputPlaceholder')}
+              className="w-full rounded-xl border border-input px-4 py-3 text-15 outline-none focus:border-primary"
+            />
+          </BottomSheet.Body>
+          <BottomSheet.Footer>
+            <Button size="md" onClick={sheet.hide}>
+              {t('saveButton')}
+            </Button>
+          </BottomSheet.Footer>
+        </BottomSheet>
+      </>
+    );
+  },
+};
+
+/** 내용이 화면의 90%를 넘는 경우예요. 제목과 버튼은 그 자리에 있고 본문만 스크롤돼요. */
 export const LongContent: Story = {
-  render: () => (
-    <SheetDemo
-      body={
-        <div className="mt-2 space-y-3 text-sm leading-6 text-muted-foreground">
-          {Array.from({ length: 30 }, (_, index) => (
-            <p key={index}>{index + 1}번째 줄이에요.</p>
-          ))}
-        </div>
-      }
-    />
-  ),
+  render: function Render() {
+    const t = useTranslations('conversation.smallTalkExitSheet');
+    const sheet = useSheetOpen();
+    return (
+      <>
+        <Button onClick={sheet.show}>시트 열기</Button>
+        <BottomSheet open={sheet.open} onClose={sheet.hide}>
+          <BottomSheet.Header>
+            <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+          </BottomSheet.Header>
+          <BottomSheet.Body>
+            <div className="space-y-3 text-sm leading-6 text-muted-foreground">
+              {Array.from({ length: 30 }, (_, index) => (
+                <p key={index}>{t('description')}</p>
+              ))}
+            </div>
+          </BottomSheet.Body>
+          <BottomSheet.Footer>
+            <Button size="md" onClick={sheet.hide}>
+              {t('closeButton')}
+            </Button>
+          </BottomSheet.Footer>
+        </BottomSheet>
+      </>
+    );
+  },
 };
