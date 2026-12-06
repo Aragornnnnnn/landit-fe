@@ -35,47 +35,51 @@ export const WithdrawSheet = ({
   const mustCancelFirst = summary.kind !== 'none' && summary.renews;
 
   return (
-    <BottomSheet open={open} onClose={onClose}>
-      <BottomSheet.Title className="text-17 font-bold text-foreground">
-        {t('title')}
-      </BottomSheet.Title>
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      showHandle={false}
+      showCloseButton
+    >
+      <BottomSheet.Header>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        {/* 막힌 안내는 세 문장을 한 줄씩 — 왜 안 되는지, 그래서 뭘 해야 하는지가 한눈에 읽히게 */}
+        <BottomSheet.Description>
+          {mustCancelFirst
+            ? t.rich('blockedDescription', lineBreak)
+            : t('description')}
+        </BottomSheet.Description>
+      </BottomSheet.Header>
       {mustCancelFirst ? (
-        <>
-          {/* 세 문장을 한 줄씩 — 왜 안 되는지, 그래서 뭘 해야 하는지가 한눈에 읽히게 */}
-          <p className="mt-2 text-14 leading-6 text-muted-foreground">
-            {t.rich('blockedDescription', lineBreak)}
-          </p>
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            <Button type="button" variant="ghost" size="md" onClick={onClose}>
-              {t('blockedCloseButton')}
-            </Button>
-            <Button
-              type="button"
-              size="md"
-              onClick={() => {
-                onClose();
-                router.push(SUBSCRIPTION_MANAGE_PATH);
-              }}
-            >
-              {t('manageButton')}
-            </Button>
-          </div>
-        </>
+        <BottomSheet.Footer>
+          <Button type="button" variant="ghost" size="md" onClick={onClose}>
+            {t('blockedCloseButton')}
+          </Button>
+          <Button
+            type="button"
+            size="md"
+            onClick={() => {
+              onClose();
+              router.push(SUBSCRIPTION_MANAGE_PATH);
+            }}
+          >
+            {t('manageButton')}
+          </Button>
+        </BottomSheet.Footer>
       ) : (
         <>
-          <p className="mt-2 text-14 leading-6 text-muted-foreground">
-            {t('description')}
-          </p>
           {/* 버튼에 포커스가 남은 채 늦게 뜨는 글이라 라이브 영역으로 — 스크린 리더가 실패를 읽어 준다 */}
           {errorMessage && (
-            <p
-              role="alert"
-              className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600"
-            >
-              {errorMessage}
-            </p>
+            <BottomSheet.Body>
+              <p
+                role="alert"
+                className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600"
+              >
+                {errorMessage}
+              </p>
+            </BottomSheet.Body>
           )}
-          <div className="mt-5 grid grid-cols-2 gap-2">
+          <BottomSheet.Footer>
             <Button
               type="button"
               variant="ghost"
@@ -95,7 +99,7 @@ export const WithdrawSheet = ({
             >
               {deleting ? t('deletingButton') : t('confirmButton')}
             </Button>
-          </div>
+          </BottomSheet.Footer>
         </>
       )}
     </BottomSheet>

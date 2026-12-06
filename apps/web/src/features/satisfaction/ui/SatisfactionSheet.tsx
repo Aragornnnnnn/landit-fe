@@ -9,7 +9,6 @@ import { useTranslations, type Messages } from 'next-intl';
 import { lineBreak } from '@/shared/i18n/rich';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { Button } from '@/shared/ui/Button';
-import { CloseIcon } from '@/shared/ui/Icons';
 
 export type SatisfactionView = 'ask' | 'thanks' | 'letter' | 'review';
 
@@ -111,77 +110,61 @@ export const SatisfactionSheet = ({
   onClose,
 }: SatisfactionSheetProps) => {
   const t = useTranslations('satisfaction.satisfactionSheet');
-  const tCommon = useTranslations('common');
   const face = faceOf(moment, view, withExpression, earlier);
 
   return (
-    <BottomSheet open={open} onClose={onClose}>
-      {/* 리뷰 요청은 다시 뜨는 시트라 닫는 길을 눈에 보이게 둔다 — 소감은 한 번뿐이라 딤·뒤로가기로 족하다 */}
-      {view === 'review' && (
-        <button
-          type="button"
-          aria-label={tCommon('closeLabel')}
-          onClick={onClose}
-          className="absolute top-4 right-4 flex size-8 items-center justify-center rounded-full text-muted-foreground active:scale-90"
-        >
-          <CloseIcon size={20} />
-        </button>
-      )}
+    // 리뷰 요청은 다시 뜨는 시트라 닫기 버튼을 눈에 보이게 둔다 — 소감은 한 번뿐이라 끌기·딤·뒤로가기로 족하다
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      showHandle={view !== 'review'}
+      showCloseButton={view === 'review'}
+    >
       {/* 소감 화면들은 같은 최소 높이로 맞춘다 — 문구만 바뀌는 전환이라 시트가 덜컥 줄어들면 안 된다.
           고정 높이가 아니라 최소 높이인 건 글자 크기를 키우면 내용이 넘쳐 버튼이 시트 밖으로 밀려서다.
           리뷰 요청은 「이미 남겼어요」 링크만큼 자란다.
           버튼 있는 화면은 위에서부터 쌓고 버튼을 바닥에, 감사는 버튼이 없으니 내용을 가운데로 모아 빈 자리를 없앤다 */}
       <div
-        className={`flex min-h-[328px] flex-col items-center text-center ${
-          view === 'thanks' ? 'justify-center' : ''
-        }`}
+        className={`flex min-h-[328px] flex-col ${view === 'thanks' ? 'justify-center' : 'justify-between'}`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={face.image}
-          alt={t('characterLabel')}
-          className="object-contain"
-          style={{ width: 160, height: 160 }}
-        />
-        <BottomSheet.Title
-          className={`${view === 'thanks' ? 'mt-5' : 'mt-4'} text-xl font-bold text-foreground`}
-        >
-          {t(face.titleKey)}
-        </BottomSheet.Title>
-        <p className="mt-2 text-15 leading-6 text-muted-foreground">
-          {t.rich(face.descriptionKey, lineBreak)}
-        </p>
-        {view !== 'thanks' && (
-          <div className="mt-auto flex w-full gap-3 pt-6">
-            {view === 'ask' ? (
-              <>
-                <Button variant="ghost" size="md" onClick={onBad}>
-                  {t('badButton')}
-                </Button>
-                <Button size="md" onClick={onGood}>
-                  {t('goodButton')}
-                </Button>
-              </>
-            ) : (
-              <Button
-                size="md"
-                disabled={view === 'review' && writeReviewPending}
-                onClick={view === 'review' ? onWriteReview : onSendFeedback}
-              >
-                {face.buttonKey && t(face.buttonKey)}
-              </Button>
-            )}
-          </div>
+        <BottomSheet.Header align="center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={face.image}
+            alt={t('characterLabel')}
+            className="mb-4 object-contain"
+            style={{ width: 160, height: 160 }}
+          />
+          <BottomSheet.Title>{t(face.titleKey)}</BottomSheet.Title>
+          <BottomSheet.Description>
+            {t.rich(face.descriptionKey, lineBreak)}
+          </BottomSheet.Description>
+        </BottomSheet.Header>
+        {view === 'ask' && (
+          <BottomSheet.Footer>
+            <Button variant="ghost" size="md" onClick={onBad}>
+              {t('badButton')}
+            </Button>
+            <Button size="md" onClick={onGood}>
+              {t('goodButton')}
+            </Button>
+          </BottomSheet.Footer>
         )}
-        {/* 버튼과 떨어뜨려 두어 주 버튼과 한 덩어리로 안 보이게, 탭 영역은 글자보다 넉넉히 */}
-        {view === 'review' && showAlreadyDone && (
-          <button
-            type="button"
-            onClick={onAlreadyDone}
-            className="mt-5 px-4 py-2 text-sm text-muted-foreground underline underline-offset-2"
-          >
-            {t('alreadyDoneButton')}
-          </button>
+        {(view === 'letter' || view === 'review') && (
+          <BottomSheet.Footer direction="column">
+            <Button
+              size="md"
+              disabled={view === 'review' && writeReviewPending}
+              onClick={view === 'review' ? onWriteReview : onSendFeedback}
+            >
+              {face.buttonKey && t(face.buttonKey)}
+            </Button>
+            {view === 'review' && showAlreadyDone && (
+              <BottomSheet.TextButton onClick={onAlreadyDone}>
+                {t('alreadyDoneButton')}
+              </BottomSheet.TextButton>
+            )}
+          </BottomSheet.Footer>
         )}
       </div>
     </BottomSheet>

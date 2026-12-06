@@ -133,7 +133,7 @@ export function BottomSheet({
                 onClick={onClose}
                 aria-label={t('closeLabel')}
                 data-no-haptic
-                className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full text-muted-foreground transition-transform active:scale-90"
+                className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-full text-muted-foreground transition-transform active:scale-90"
               >
                 <CloseIcon size={22} />
               </button>
@@ -163,17 +163,20 @@ interface SheetHeaderProps {
 
 const SheetHeader = ({ children, align = 'start' }: SheetHeaderProps) => {
   const { hasCloseButton } = useSheetContext();
+  // 가운데 정렬은 양옆이 비어 있어 닫기 버튼을 비켜 줄 필요가 없다
+  const alignClass = align === 'center' ? 'items-center text-center' : '';
+  const avoidCloseClass = align === 'start' && hasCloseButton ? 'pr-10' : '';
   return (
     <div
       data-bottom-sheet-header
-      className={`flex shrink-0 flex-col ${align === 'center' ? 'items-center text-center' : ''} ${hasCloseButton ? 'pr-10' : ''}`}
+      className={`flex shrink-0 flex-col ${alignClass} ${avoidCloseClass}`}
     >
       {children}
     </div>
   );
 };
 
-// 시트 제목 — 기본 모양(20px 굵게)을 쓴다. className은 옛 시트를 옮기는 동안만 받는다
+// 시트 제목 — 기본 모양(20px 굵게)을 쓴다. className은 판매 시트처럼 다른 모양이 꼭 필요할 때만 준다
 const SheetTitle = ({
   className,
   ...props
@@ -195,19 +198,40 @@ const SheetDescription = (
   />
 );
 
-// 내용이 시트 최대 높이(화면의 90%)를 넘으면 여기만 스크롤한다. 이 안을 눌러서는 시트를 끌지 않는다. 제목 바로 아래면 16px 띄운다
+// 내용이 시트 최대 높이(화면의 90%)를 넘으면 여기만 스크롤한다. 이 안을 눌러서는 시트를 끌지 않는다. 제목 바로 아래면 16px 띄우고, 아래 6px은 버튼 그림자가 잘리지 않게 남긴다
 const SheetBody = ({ children }: { children: React.ReactNode }) => (
   <div
     data-bottom-sheet-body
-    className="-mx-6 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 [[data-bottom-sheet-header]+&]:pt-4"
+    className="-mx-6 -mb-1.5 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-1.5 [[data-bottom-sheet-header]+&]:pt-4"
   >
     {children}
   </div>
 );
 
-// 아래 버튼 줄 — 버튼이 둘이면 같은 너비로 나란히 놓는다
-const SheetFooter = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex shrink-0 gap-2 pt-5 *:flex-1">{children}</div>
+interface SheetFooterProps {
+  children: React.ReactNode;
+  // 주 버튼 아래에 글자 버튼을 둘 때 column
+  direction?: 'row' | 'column';
+}
+
+// 아래 버튼 줄 — 버튼이 둘이면 같은 너비로 나란히, column이면 위에서부터 쌓는다
+const SheetFooter = ({ children, direction = 'row' }: SheetFooterProps) => (
+  <div
+    className={`flex shrink-0 pt-5 ${direction === 'row' ? 'gap-2 *:flex-1' : 'flex-col gap-1'}`}
+  >
+    {children}
+  </div>
+);
+
+// 주 버튼 아래에 두는 글자 버튼 — 미루거나 그만두는 길
+const SheetTextButton = (
+  props: Omit<ComponentProps<'button'>, 'className' | 'type'>,
+) => (
+  <button
+    {...props}
+    type="button"
+    className="h-12 w-full text-15 font-medium text-muted-foreground active:opacity-70 disabled:opacity-45"
+  />
 );
 
 BottomSheet.Header = SheetHeader;
@@ -215,3 +239,4 @@ BottomSheet.Title = SheetTitle;
 BottomSheet.Description = SheetDescription;
 BottomSheet.Body = SheetBody;
 BottomSheet.Footer = SheetFooter;
+BottomSheet.TextButton = SheetTextButton;

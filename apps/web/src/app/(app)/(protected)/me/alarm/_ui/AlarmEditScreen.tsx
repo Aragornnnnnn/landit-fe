@@ -177,10 +177,10 @@ const AlarmEditForm = ({
       </div>
 
       <BottomSheet open={picking} onClose={() => setPicking(false)}>
-        <BottomSheet.Title className="text-20 font-bold text-foreground">
-          {t('pickerTitle')}
-        </BottomSheet.Title>
-        <div className="mt-2">
+        <BottomSheet.Header>
+          <BottomSheet.Title>{t('pickerTitle')}</BottomSheet.Title>
+        </BottomSheet.Header>
+        <BottomSheet.Body>
           {/* 열 때마다 그때 시각에서 시작한다 — 닫히는 중에 다시 열어도 새로 그린다 */}
           <TimeWheel
             key={toServerTime(pickerTime)}
@@ -188,34 +188,35 @@ const AlarmEditForm = ({
             initialValue={pickerTime}
             surface="card"
           />
-        </div>
-        <Button
-          className="mt-4"
-          onClick={() => {
-            setTime(wheelRef.current?.read() ?? pickerTime);
-            setPicking(false);
-          }}
-        >
-          {t('confirmButton')}
-        </Button>
+        </BottomSheet.Body>
+        <BottomSheet.Footer>
+          <Button
+            onClick={() => {
+              setTime(wheelRef.current?.read() ?? pickerTime);
+              setPicking(false);
+            }}
+          >
+            {t('confirmButton')}
+          </Button>
+        </BottomSheet.Footer>
       </BottomSheet>
 
       {/* 확인은 왼쪽 「취소」, 오른쪽 빨간 「삭제」 — 지우는 버튼이 무엇인지 그대로 보이게 */}
       <BottomSheet open={confirmingDelete} onClose={cancelDelete}>
-        <BottomSheet.Title className="text-17 font-bold text-foreground">
-          {t('deleteTitle')}
-        </BottomSheet.Title>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          {t('deleteDescription')}
-        </p>
-        <div className="mt-5 grid grid-cols-2 gap-2">
+        <BottomSheet.Header>
+          <BottomSheet.Title>{t('deleteTitle')}</BottomSheet.Title>
+          <BottomSheet.Description>
+            {t('deleteDescription')}
+          </BottomSheet.Description>
+        </BottomSheet.Header>
+        <BottomSheet.Footer>
           <Button variant="ghost" size="md" onClick={cancelDelete}>
             {t('cancelButton')}
           </Button>
           <Button variant="danger" size="md" onClick={remove}>
             {t('confirmDeleteButton')}
           </Button>
-        </div>
+        </BottomSheet.Footer>
       </BottomSheet>
     </main>
   );

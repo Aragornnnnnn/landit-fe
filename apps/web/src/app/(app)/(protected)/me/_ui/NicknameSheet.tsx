@@ -33,7 +33,12 @@ export const NicknameSheet = ({
 
   return (
     // 저장하는 동안에는 닫지 않는다 — 닫고 다시 연 시트를 늦게 온 응답이 닫아 버리지 않게
-    <BottomSheet open={open} onClose={saving ? () => {} : onClose}>
+    <BottomSheet
+      open={open}
+      onClose={saving ? () => {} : onClose}
+      showHandle={false}
+      showCloseButton
+    >
       {/* 닫힘 동안 언마운트 — 다시 열면 그때의 이름으로 새로 채워진다 */}
       {open && (
         <NicknameForm
@@ -95,6 +100,7 @@ const NicknameForm = ({
 
   return (
     <form
+      className="flex min-h-0 flex-col"
       onSubmit={(event) => {
         event.preventDefault();
         void save();
@@ -102,55 +108,56 @@ const NicknameForm = ({
       // 키보드가 시트 아래를 가리지 않게 그만큼 띄운다
       style={{ paddingBottom: keyboardInset }}
     >
-      <BottomSheet.Title className="text-17 font-bold text-foreground">
-        {t('title')}
-      </BottomSheet.Title>
-      <p className="mt-1 text-14 leading-6 text-muted-foreground">
-        {t('subtitle')}
-      </p>
+      <BottomSheet.Header>
+        <BottomSheet.Title>{t('title')}</BottomSheet.Title>
+        <BottomSheet.Description>{t('subtitle')}</BottomSheet.Description>
+      </BottomSheet.Header>
 
-      <div
-        className={`mt-5 flex items-center gap-2 rounded-xl border-2 bg-muted px-4 transition-colors ${
-          errorMessage
-            ? 'border-destructive'
-            : 'border-transparent focus-within:border-primary'
-        }`}
-      >
-        <input
-          type="text"
-          value={input}
-          onChange={(event) => {
-            setInput(event.target.value);
-            setSaveFailed(false);
-          }}
-          autoFocus
-          enterKeyHint="done"
-          autoComplete="nickname"
-          aria-label={t('inputLabel')}
-          aria-invalid={errorMessage !== null}
-          className="h-13 min-w-0 flex-1 bg-transparent text-16 font-semibold text-foreground outline-none placeholder:text-muted-foreground"
-          placeholder={t('inputPlaceholder')}
-        />
-        <span
-          className={`shrink-0 text-13 tabular-nums ${
-            tooLong ? 'text-destructive' : 'text-muted-foreground'
+      <BottomSheet.Body>
+        <div
+          className={`flex items-center gap-2 rounded-xl border-2 bg-muted px-4 transition-colors ${
+            errorMessage
+              ? 'border-destructive'
+              : 'border-transparent focus-within:border-primary'
           }`}
         >
-          {length}/{NICKNAME_MAX_LENGTH}
-        </span>
-      </div>
-      <p className="mt-2 min-h-5 px-1 text-13 text-destructive" role="alert">
-        {errorMessage ?? (saveFailed ? t('saveFailedError') : '')}
-      </p>
+          <input
+            type="text"
+            value={input}
+            onChange={(event) => {
+              setInput(event.target.value);
+              setSaveFailed(false);
+            }}
+            autoFocus
+            enterKeyHint="done"
+            autoComplete="nickname"
+            aria-label={t('inputLabel')}
+            aria-invalid={errorMessage !== null}
+            className="h-13 min-w-0 flex-1 bg-transparent text-16 font-semibold text-foreground outline-none placeholder:text-muted-foreground"
+            placeholder={t('inputPlaceholder')}
+          />
+          <span
+            className={`shrink-0 text-13 tabular-nums ${
+              tooLong ? 'text-destructive' : 'text-muted-foreground'
+            }`}
+          >
+            {length}/{NICKNAME_MAX_LENGTH}
+          </span>
+        </div>
+        <p className="mt-2 min-h-5 px-1 text-13 text-destructive" role="alert">
+          {errorMessage ?? (saveFailed ? t('saveFailedError') : '')}
+        </p>
+      </BottomSheet.Body>
 
-      <Button
-        type="submit"
-        className="mt-3"
-        disabled={!result.ok || unchanged}
-        loading={saving}
-      >
-        {t('saveButton')}
-      </Button>
+      <BottomSheet.Footer>
+        <Button
+          type="submit"
+          disabled={!result.ok || unchanged}
+          loading={saving}
+        >
+          {t('saveButton')}
+        </Button>
+      </BottomSheet.Footer>
     </form>
   );
 };

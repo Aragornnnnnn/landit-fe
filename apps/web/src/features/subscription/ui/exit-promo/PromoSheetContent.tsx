@@ -9,7 +9,6 @@ import Link from 'next/link';
 import { track } from '@/shared/analytics';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { Button } from '@/shared/ui/Button';
-import { CloseIcon } from '@/shared/ui/Icons';
 
 import type { PaywallPromo } from '../../api/subscription';
 import { formatWon } from '../../lib/won';
@@ -90,20 +89,11 @@ export const PromoSheetContent = ({
   };
 
   return (
-    <BottomSheet open onClose={closeIfIdle}>
+    // 딤을 눌러 닫을 수 있지만 닫기 버튼도 눈에 보이게 둔다. 결제 중에는 둘 다 잠긴다
+    <BottomSheet open onClose={closeIfIdle} showHandle={false} showCloseButton>
       <PromoGlow />
 
-      {/* 딤을 눌러 닫을 수 있지만 눈에 보이는 길도 둔다. 결제 중에는 여기도 잠긴다 */}
-      <button
-        type="button"
-        aria-label="닫기"
-        onClick={closeIfIdle}
-        className="absolute top-4 right-4 text-muted-foreground"
-      >
-        <CloseIcon size={24} />
-      </button>
-
-      <header className="relative flex flex-col items-center text-center">
+      <BottomSheet.Header align="center">
         <PremiumPill />
         <BottomSheet.Title className="mt-2.5 text-26 leading-[1.3] font-bold text-foreground">
           지금 화면에서만
@@ -114,34 +104,36 @@ export const PromoSheetContent = ({
         <p className="mt-2.5 flex items-center gap-1 text-15 leading-[1.3] font-bold text-destructive">
           <PromoClock seconds={promo.remainingSeconds} /> 후 종료
         </p>
-      </header>
+      </BottomSheet.Header>
 
-      <section className="relative mt-5 flex flex-col gap-2.5">
-        <PlanRow
-          title="연간 플랜"
-          selected={isYearly}
-          onSelect={() => selectPlan('yearly')}
-          badge={`${yearly.discountRate}% 할인`}
-          cycle="매년 결제"
-          price={formatWon(yearly.price)}
-          unit="/년"
-          listPrice={formatWon(monthly.yearlyEquivalent)}
-          note={`월 ${formatWon(yearly.monthlyPrice)}꼴`}
-        />
-        <PlanRow
-          title="월간 플랜"
-          selected={!isYearly}
-          onSelect={() => selectPlan('monthly')}
-          badge={null}
-          cycle="매달 결제"
-          price={formatWon(monthly.price)}
-          unit="/월"
-          listPrice={null}
-          note={`1년 ${formatWon(monthly.yearlyEquivalent)}`}
-        />
-      </section>
+      <BottomSheet.Body>
+        <section className="flex flex-col gap-2.5">
+          <PlanRow
+            title="연간 플랜"
+            selected={isYearly}
+            onSelect={() => selectPlan('yearly')}
+            badge={`${yearly.discountRate}% 할인`}
+            cycle="매년 결제"
+            price={formatWon(yearly.price)}
+            unit="/년"
+            listPrice={formatWon(monthly.yearlyEquivalent)}
+            note={`월 ${formatWon(yearly.monthlyPrice)}꼴`}
+          />
+          <PlanRow
+            title="월간 플랜"
+            selected={!isYearly}
+            onSelect={() => selectPlan('monthly')}
+            badge={null}
+            cycle="매달 결제"
+            price={formatWon(monthly.price)}
+            unit="/월"
+            listPrice={null}
+            note={`1년 ${formatWon(monthly.yearlyEquivalent)}`}
+          />
+        </section>
+      </BottomSheet.Body>
 
-      <footer className="relative mt-6">
+      <BottomSheet.Footer direction="column">
         {/* 높이만 한 단계 낮춘다 — 글자는 큰 버튼 그대로 둬야 눌러야 할 것으로 읽힌다 */}
         <Button
           size="md"
@@ -155,7 +147,7 @@ export const PromoSheetContent = ({
           <Link href="/terms">이용약관</Link>
           <Link href="/privacy">개인정보 처리방침</Link>
         </nav>
-      </footer>
+      </BottomSheet.Footer>
     </BottomSheet>
   );
 };
