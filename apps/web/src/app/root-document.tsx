@@ -1,15 +1,15 @@
-// 전체 공통 레이아웃 (루트) — html과 언어, 첫 페인트 전 스크립트만 둔다. 앱 전용 기능은 (app)/layout.tsx에 있어 랜딩이 그 무게를 지지 않는다. 폰트는 globals.css에서 자체 호스팅하는 Pretendard 하나뿐이다
+// 루트 레이아웃 두 개(앱 화면·랜딩)가 함께 쓰는 html 뼈대 — 언어와 첫 페인트 전 스크립트만 둔다. 언어는 각 레이아웃이 정해 넘긴다. 폰트는 globals.css에서 자체 호스팅하는 Pretendard 하나뿐이다
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
-import { getLocale } from 'next-intl/server';
 
 import { platformMarkerScript } from '@/shared/bridge/platform-marker';
 import { fontScaleScript } from '@/shared/font-scale/font-scale';
+import type { Locale } from '@/shared/i18n/locale';
 import { RootMessagesProvider } from '@/shared/i18n/MessagesProvider';
 
 import './globals.css';
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL('https://www.landit.im'),
   title: { default: '랜딧', template: '%s | 랜딧' },
   description: 'AI 캐릭터와 영어로 대화하며 연습하는 영어 회화 앱 랜딧',
@@ -30,20 +30,19 @@ export const metadata: Metadata = {
 
 // viewport-fit=cover가 있어야 노치 기기에서 env(safe-area-inset-*)가 실제 값으로 평가된다 (DESIGN.md safe-area 규칙의 전제)
 // 웹뷰 셸 — 확대(핀치·더블탭) 차단 (웹앱을 앱 전용으로 보고 전역 적용)
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   viewportFit: 'cover',
   maximumScale: 1,
   userScalable: false,
 };
 
-export default async function RootLayout({
+export const RootDocument = ({
+  locale,
   children,
 }: Readonly<{
+  locale: Locale;
   children: React.ReactNode;
-}>) {
-  // 저장 언어 쿠키(없으면 Accept-Language)로 정한 화면 언어 — API 요청도 html lang을 읽어 같은 언어를 보낸다
-  const locale = await getLocale();
-
+}>) => {
   return (
     <html lang={locale} className="antialiased" suppressHydrationWarning>
       <body>
@@ -59,4 +58,4 @@ export default async function RootLayout({
       </body>
     </html>
   );
-}
+};

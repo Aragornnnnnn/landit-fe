@@ -1,7 +1,10 @@
-// 랜딩 언어 구간 — /ko·/ja 두 주소만 만든다. 화면 문구는 전부 서버에서 그려, 브라우저로는 문구 묶음을 보내지 않는다. 방문·다운로드 누름·머문 시간은 LandingAnalytics가 남긴다
-import type { Viewport } from 'next';
+// 랜딩 루트 레이아웃 — /ko·/ja 두 주소를 빌드 때 미리 만든다. 언어는 주소로 정하고 요청 헤더·쿠키는 읽지 않는다(읽으면 요청마다 렌더로 바뀐다). 방문·다운로드 누름·머문 시간은 LandingAnalytics가 남긴다
+import type { Metadata, Viewport } from 'next';
+import { setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 
-import { LOCALES } from '@/shared/i18n/locale';
+import { RootDocument, rootMetadata } from '@/app/root-document';
+import { isLocale, LOCALES } from '@/shared/i18n/locale';
 
 import { LandingAnalytics } from './_ui/LandingAnalytics';
 
@@ -15,13 +18,28 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
+export const metadata: Metadata = rootMetadata;
+
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
 
-const LandingLocaleLayout = ({ children }: { children: React.ReactNode }) => (
-  <>
-    {children}
-    <LandingAnalytics />
-  </>
-);
+const LandingLocaleLayout = async ({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) => {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  // 하위 페이지의 next-intl 호출이 요청 헤더 대신 이 언어를 쓰게 한다
+  setRequestLocale(lang);
+
+  return (
+    <RootDocument locale={lang}>
+      {children}
+      <LandingAnalytics />
+    </RootDocument>
+  );
+};
 
 export default LandingLocaleLayout;
