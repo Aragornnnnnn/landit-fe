@@ -1,5 +1,6 @@
-// 앱 화면 공통 레이아웃 — 로그인·학습·약관 화면이 함께 쓰는 분석, 브릿지, 동기화, 데이터 공급자를 둔다. 랜딩은 이 묶음 밖이라 받지 않는다
-import { getTranslations } from 'next-intl/server';
+// 앱 화면 루트 레이아웃 — 언어는 요청마다 저장 언어 쿠키·기기 언어로 정한다. 로그인·학습·약관 화면이 함께 쓰는 분석, 브릿지, 동기화, 데이터 공급자를 둔다. 랜딩은 따로 루트 레이아웃을 둬 이 묶음과 요청마다 렌더를 받지 않는다
+import type { Metadata, Viewport } from 'next';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { AlarmPropertiesSync } from '@/features/alarm/ui/AlarmPropertiesSync';
 import { AlarmSync } from '@/features/alarm/ui/AlarmSync';
@@ -27,17 +28,23 @@ import { NativeLocaleSync } from '@/shared/i18n/NativeLocaleSync';
 import { MonitoringBootstrap } from '@/shared/monitoring/MonitoringBootstrap';
 import { Toaster } from '@/shared/ui/toast';
 
+import { RootDocument, rootMetadata, rootViewport } from '../root-document';
 import { Providers } from './providers';
+
+export const metadata: Metadata = rootMetadata;
+export const viewport: Viewport = rootViewport;
 
 export default async function AppLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // 저장 언어 쿠키(없으면 Accept-Language)로 정한 화면 언어 — API 요청도 html lang을 읽어 같은 언어를 보낸다
+  const locale = await getLocale();
   const tAlarm = await getTranslations('alarm');
 
   return (
-    <>
+    <RootDocument locale={locale}>
       <PlatformMarkerSync />
       <FontScaleSync />
       <AnalyticsBootstrap />
@@ -66,6 +73,6 @@ export default async function AppLayout({
         <AlarmPropertiesSync />
       </Providers>
       <Toaster />
-    </>
+    </RootDocument>
   );
 }

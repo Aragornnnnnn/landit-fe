@@ -10,6 +10,7 @@
  * - withSentryConfig: 소스맵을 Sentry에만 올리고 배포 산출물에서는 삭제
  * - withNextIntl: 요청마다 화면 언어를 정하는 설정 파일(shared/i18n/request.ts)을 연결
  * - experimental.turbopackFileSystemCacheForBuild: 직전 배포의 빌드 캐시를 다시 쓰지 않게 끈다
+ * - experimental.globalNotFound: 루트 레이아웃이 둘(앱 화면·랜딩)이라, 어디에도 안 맞는 주소를 app/global-not-found.tsx가 받게 한다
  *
  * 안 적었지만 기본값으로 적용 중인 것 (Next 16)
  * - Turbopack이 dev·build 기본 번들러, 프로덕션 minify(SWC)·주석 제거 기본 on
@@ -39,6 +40,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // 켜 두면 직전 배포의 캐시를 다시 써서 globals.css 변경이 CSS에서 빠진 채 배포된다 (LAN-840)
     turbopackFileSystemCacheForBuild: false,
+    // 루트 레이아웃이 둘이라 맞는 주소가 없을 때 쓸 레이아웃이 없다 — global-not-found가 홈으로 보낸다
+    globalNotFound: true,
   },
   compiler: {
     // next dev에서는 끈다 — removeConsole은 NODE_ENV를 안 가려서, 켜두면 로컬 개발 중에도
