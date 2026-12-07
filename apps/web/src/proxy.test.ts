@@ -1,10 +1,8 @@
-// 랜딩 주소 언어 처리 검증 — 루트는 언어 주소로 보내고, 언어 주소엔 언어 헤더를 붙인다
+// 랜딩 주소 언어 처리 검증 — 루트만 언어 주소로 보내고, 언어 주소에는 손대지 않는다
 import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 
-import { PATH_LOCALE_HEADER } from '@/shared/i18n/locale';
-
-import { proxy } from './proxy';
+import { config, proxy } from './proxy';
 
 const request = (path: string, headers: Record<string, string> = {}) =>
   new NextRequest(new URL(path, 'https://www.landit.im'), { headers });
@@ -47,16 +45,7 @@ describe('proxy', () => {
     );
   });
 
-  it('언어 주소는 그대로 보여 주고, 서버 렌더가 읽을 언어 헤더를 붙인다', () => {
-    // Given 한국어 쿠키가 있어도 /ja를 열면
-    const response = proxy(
-      request('/ja/updates', { cookie: 'landit-locale=ko' }),
-    );
-
-    // Then 이동 없이 일본어 헤더를 단다
-    expect(response.headers.get('location')).toBeNull();
-    expect(
-      response.headers.get(`x-middleware-request-${PATH_LOCALE_HEADER}`),
-    ).toBe('ja');
+  it('루트에서만 돈다 — 언어 주소(/ko·/ja)는 미리 만들어 둔 페이지를 그대로 내보낸다', () => {
+    expect(config.matcher).toEqual(['/']);
   });
 });
